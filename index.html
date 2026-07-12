@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bàn Cuộc Đời - Sống Sâu & Bình An | Tự Thiết Kế Lộ Trình Cuộc Đời</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter with multiple weights -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f7f5',
+                            100: '#e1ede8',
+                            200: '#c5dbd2',
+                            300: '#9bbfb2',
+                            400: '#6e9989',
+                            500: '#4e7e6f',
+                            600: '#3c6456',
+                            700: '#325248',
+                            800: '#2a443c',
+                            900: '#1e332c',
+                            950: '#101d19',
+                        },
+                        clay: {
+                            50: '#faf8f5',
+                            100: '#f4f0e8',
+                            200: '#e7decb',
+                            300: '#d7c7a8',
+                            400: '#c5ae84',
+                            500: '#b49564',
+                            600: '#9d7c4f',
+                            700: '#83623f',
+                            800: '#6c4f36',
+                            900: '#58402e',
+                            950: '#302218',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scale effects for premium cards */
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(30, 51, 44, 0.15);
+        }
+        
+        /* Custom ranges styling for premium aesthetic */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3c6456;
+            cursor: pointer;
+            border: 2px solid #faf8f5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: background 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #2a443c;
+        }
+    </style>
+</head>
+
+<body class="bg-[#faf8f5] text-forest-950 font-sans antialiased selection:bg-forest-100 selection:text-forest-900">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-forest-950/95 backdrop-blur-md text-clay-50 border-b border-forest-900 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Identity -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-clay-200 flex items-center justify-center text-forest-950 shadow-inner transform hover:rotate-45 transition-transform duration-700 cursor-pointer">
+                        <i class="fa-solid fa-compass text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-base sm:text-lg font-bold tracking-wider block uppercase text-clay-100">La Bàn Cuộc Đời</span>
+                        <span class="text-[10px] text-clay-300 font-light tracking-widest block -mt-1 uppercase">Sống Sâu & Bình An</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#the-pain" class="text-sm font-medium text-clay-100 hover:text-clay-300 transition-colors">Thực Trạng</a>
+                    <a href="#philosophy" class="text-sm font-medium text-clay-100 hover:text-clay-300 transition-colors">Triết Lý Phiên Nguyên</a>
+                    <a href="#wheel-of-life" class="text-sm font-medium text-clay-100 hover:text-clay-300 transition-colors">Kích Hoạt La Bàn</a>
+                    <a href="#framework" class="text-sm font-medium text-clay-100 hover:text-clay-300 transition-colors">Lộ Trình</a>
+                    <a href="#about-us" class="text-sm font-medium text-clay-100 hover:text-clay-300 transition-colors">Về Chúng Tôi</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#wheel-of-life" class="bg-clay-300 hover:bg-clay-200 text-forest-950 px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:scale-105">
+                        Kích Hoạt La Bàn
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-clay-100 hover:text-clay-300 focus:outline-none p-2 rounded-lg" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-900 border-t border-forest-850 px-4 pt-2 pb-6 space-y-3 shadow-inner">
+            <a href="#the-pain" class="block text-clay-100 hover:text-clay-300 py-2 border-b border-forest-800/50 text-sm font-medium">Thực Trạng</a>
+            <a href="#philosophy" class="block text-clay-100 hover:text-clay-300 py-2 border-b border-forest-800/50 text-sm font-medium">Triết Lý Phiên Nguyên</a>
+            <a href="#wheel-of-life" class="block text-clay-100 hover:text-clay-300 py-2 border-b border-forest-800/50 text-sm font-medium">Kích Hoạt La Bàn</a>
+            <a href="#framework" class="block text-clay-100 hover:text-clay-300 py-2 border-b border-forest-800/50 text-sm font-medium">Lộ Trình</a>
+            <a href="#about-us" class="block text-clay-100 hover:text-clay-300 py-2 border-b border-forest-800/50 text-sm font-medium">Về Chúng Tôi</a>
+            <a href="#register-form" class="block bg-clay-300 text-forest-950 text-center py-3 rounded-xl font-bold mt-4 shadow-md text-sm uppercase tracking-wider">
+                Đăng ký Đồng Hành
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-forest-950 to-forest-900 text-clay-50 pt-16 pb-28 overflow-hidden">
+        <!-- Abstract Background Circles / Ambient Glows -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-forest-700/20 rounded-full blur-3xl -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-clay-500/10 rounded-full blur-3xl translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-forest-800/80 border border-forest-600/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-clay-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Cộng đồng tự kiến tạo cuộc đời độc bản
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-clay-50 leading-tight">
+                        Kích hoạt <span class="text-clay-300 border-b-4 border-clay-300/30">La Bàn Cuộc Đời</span>. Sống Sâu và Bình An hơn.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-clay-200/90 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Hệ thống định vị năng lực gốc bẩm sinh giúp chúng ta giải phóng bản thân khỏi sự bận rộn vô nghĩa, hướng tới trạng thái tự tại: Thành công bền vững – Hạnh phúc trọn vẹn – Bình an nội tâm.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#wheel-of-life" class="bg-clay-400 hover:bg-clay-300 text-forest-950 px-8 py-4 rounded-xl font-bold text-base transition-all duration-300 shadow-lg hover:scale-105 text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-compass"></i> Kích Hoạt La Bàn Ngay
+                        </a>
+                        <a href="#framework" class="border border-clay-300 hover:bg-forest-800 text-clay-100 hover:text-clay-50 px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300 text-center flex items-center justify-center gap-2">
+                            Khám Phá Lộ Trình <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Decorative Widget/Graphic -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                        <!-- Outer rotating compass ring -->
+                        <div class="absolute inset-0 border border-clay-400/20 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                        <div class="absolute inset-4 border border-clay-300/10 rounded-full"></div>
+                        <div class="absolute inset-8 border border-dashed border-clay-300/30 rounded-full animate-[spin_120s_linear_infinite]"></div>
+                        <!-- Central Compass Illustration -->
+                        <div class="absolute inset-12 bg-forest-800/40 rounded-full backdrop-blur-sm border border-clay-300/20 shadow-2xl flex items-center justify-center">
+                            <div class="text-center space-y-2">
+                                <i class="fa-solid fa-compass text-6xl lg:text-7xl text-clay-300 animate-pulse"></i>
+                                <div class="text-xs tracking-widest font-light text-clay-200">PHIÊN NGUYÊN</div>
+                            </div>
+                        </div>
+                        <!-- Decorative compass direction indicators -->
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 text-clay-300/50 font-bold text-xs uppercase">N</div>
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-clay-300/50 font-bold text-xs uppercase">S</div>
+                        <div class="absolute left-2 top-1/2 -translate-y-1/2 text-clay-300/50 font-bold text-xs uppercase">W</div>
+                        <div class="absolute right-2 top-1/2 -translate-y-1/2 text-clay-300/50 font-bold text-xs uppercase">E</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: The Pain / Nỗi Đau Thực Trạng -->
+    <section id="the-pain" class="py-24 bg-clay-50 border-b border-clay-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-clay-600 block">Bạn Có Đang Cô Độc?</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 leading-tight">Khi Bánh Xe Cuộc Đời Đang Bị Lệch Trục...</h2>
+                <div class="h-1 w-20 bg-clay-400 mx-auto rounded-full"></div>
+                <p class="text-sm sm:text-base text-forest-800/80 font-light">
+                    Nghiên cứu của Đại học Pennsylvania (Mỹ) chứng minh rằng việc liên tục nhìn vào "bản thiết kế thành công" của người khác trên mạng xã hội sẽ kích hoạt vùng não bộ gây ra sự tự ti và lo âu. Chúng ta không tệ đi, chỉ là chúng ta đang vô tình ép mình phải chạy theo một kịch bản không thuộc về mình.
+                </p>
+            </div>
+
+            <!-- Pain Points Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Hoang Mang Tuổi Trẻ -->
+                <div class="premium-card bg-white p-8 rounded-2xl border border-clay-200 shadow-sm space-y-6">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shadow-inner">
+                        <i class="fa-solid fa-question"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-950">Hoang mang & Sợ tụt hậu (22 - 27 tuổi)</h3>
+                    <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                        Liên tục lướt mạng xã hội nhìn bạn bè khoe thăng chức, mua nhà mua xe rồi tự nhiên lòng mình chùng xuống. Bản thân rơi vào vòng xoáy hoài nghi: "Hình như mình đang tụt hậu? Mình có chọn sai ngành?". Sự tự ti và lo âu kéo đến chỉ vì chưa tìm ra thế mạnh bẩm sinh thực sự của mình.
+                    </p>
+                </div>
+
+                <!-- Card 2: Bận Rộn Kiệt Quệ -->
+                <div class="premium-card bg-white p-8 rounded-2xl border border-clay-200 shadow-sm space-y-6">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shadow-inner">
+                        <i class="fa-solid fa-battery-quarter"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-950">Bận rộn kiệt quệ & Mất cân bằng (28 - 35 tuổi)</h3>
+                    <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                        Một ngày quay cuồng từ sáng tới tối mịt với deadline, họp hành, gia đình... không có nổi 15 phút cho bản thân. Lúc nào cũng thấy BẬN nhưng cuối ngày nhìn lại chẳng thấy tích lũy được niềm vui nào. Bản thân đang kiệt quệ do phải gánh vác các loại "năng lượng vay mượn" từ kỳ vọng của người khác.
+                    </p>
+                </div>
+
+                <!-- Card 3: Trống Rỗng Đỉnh Cao -->
+                <div class="premium-card bg-white p-8 rounded-2xl border border-clay-200 shadow-sm space-y-6">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shadow-inner">
+                        <i class="fa-solid fa-mountain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-950">Trống rỗng trên đỉnh cao (35 - 45+ tuổi)</h3>
+                    <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                        Đạt được địa vị, tài chính, nhà xe như xã hội kỳ vọng nhưng đêm về đối diện với bốn bức tường, lòng vẫn dấy lên một nỗi bất an và trống rỗng mơ hồ. Không biết ý nghĩa sống thực sự là gì. Muốn tìm kiếm sự bình an sâu sắc nhưng ngại chia sẻ ra ngoài vì sợ người khác không hiểu mình.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: Philosophy / Triết Lý Phiên Nguyên -->
+    <section id="philosophy" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Philosophy Visual/Mockup -->
+                <div class="relative flex justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-forest-100 to-clay-100 rounded-3xl -rotate-2 transform scale-102"></div>
+                    <div class="relative bg-white border border-clay-200 p-8 sm:p-10 rounded-3xl shadow-xl max-w-md space-y-6">
+                        <span class="text-xs font-bold text-clay-600 uppercase tracking-widest block">Định luật cân bằng</span>
+                        <blockquote class="text-lg text-forest-900 font-light italic leading-relaxed">
+                            "Nghịch lý kỳ lạ là khi tôi chấp nhận chính bản thân mình như tôi vốn là, thì tôi mới có thể thay đổi."
+                        </blockquote>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-forest-100 flex items-center justify-center font-bold text-forest-800 text-sm">CR</div>
+                            <div>
+                                <span class="font-bold text-forest-950 block text-sm">Carl Rogers</span>
+                                <span class="text-xs text-forest-500 block">Nhà tâm lý học thế kỷ 20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Philosophy Copywriting -->
+                <div class="space-y-8">
+                    <span class="text-xs uppercase font-extrabold tracking-widest text-clay-600 block">Tầm Nhìn Của Chúng Tôi</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 leading-tight">Sứ Mệnh Khôi Phục Bản Thiết Kế Phiên Nguyên</h2>
+                    <p class="text-sm sm:text-base text-forest-800/80 font-light leading-relaxed">
+                        Hành trình của chúng tôi là hướng dẫn bạn **TỰ TÌM LẠI** bản thiết kế đó thông qua việc kết hợp các công cụ khoa học thực chứng (Ikigai, MBTI, Sinh trắc vân tay, Nhật ký năng lượng) và khoa học năng lượng cốt lõi (Thần số học). 
+                    </p>
+                    <p class="text-sm sm:text-base text-forest-800/80 font-light leading-relaxed">
+                        Khi đưa cuộc sống về đúng trục năng lượng nguyên bản (Phiên Nguyên), bạn không cần cố gắng gồng mình gánh vác những rắc rối vay mượn. Mọi nguồn lực tự khắc sẽ được kích hoạt để bạn đạt đến sự Bình an tự tại và gặt hái thành công vững vàng.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="space-y-2 border-l-2 border-clay-400 pl-4">
+                            <h4 class="font-bold text-forest-950 text-base">Thành Công Đúng Nghĩa</h4>
+                            <p class="text-xs text-forest-600 font-light">Không đánh đổi sức khỏe, mối quan hệ và sự an yên trong tâm hồn.</p>
+                        </div>
+                        <div class="space-y-2 border-l-2 border-clay-400 pl-4">
+                            <h4 class="font-bold text-forest-950 text-base">Bình An Tự Tại</h4>
+                            <p class="text-xs text-forest-600 font-light">Thấu hiểu sâu sắc bản ngã, tự thiết kế hướng đi mà không sợ phán xét.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive Wheel of Life Widget -->
+    <section id="wheel-of-life" class="py-24 bg-clay-50 border-t border-b border-clay-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-clay-600 block">Trải Nghiệm Trực Quan</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 leading-tight">Khảo Sát &amp; Kích Hoạt La Bàn Cuộc Đời</h2>
+                <div class="h-1 w-20 bg-clay-400 mx-auto rounded-full"></div>
+                <p class="text-sm sm:text-base text-forest-800/80 font-light">
+                    Kéo các thanh trượt từ 1-10 để tự chấm điểm các khía cạnh cuộc sống hiện tại. Hệ thống sẽ tự động vẽ đồ thị và đưa ra những định hướng sâu sắc nhất dành riêng cho bạn.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <!-- Slider Controls (Left) -->
+                <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-clay-200 shadow-sm flex flex-col justify-between space-y-6">
+                    <h3 class="text-lg font-bold text-forest-950 border-b border-clay-100 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-clay-500"></i> Điều chỉnh mức độ thực trạng
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <!-- Career & Finance Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-forest-500 w-4"></i> Sự nghiệp &amp; Tài chính</span>
+                                <span id="val-career" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-career" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+
+                        <!-- Relationships Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-heart text-rose-500 w-4"></i> Mối quan hệ</span>
+                                <span id="val-relationship" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-relationship" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+
+                        <!-- Health Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-emerald-500 w-4"></i> Sức khỏe &amp; Năng lượng</span>
+                                <span id="val-health" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-health" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+
+                        <!-- Mental development Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-indigo-500 w-4"></i> Phát triển tâm thức</span>
+                                <span id="val-mind" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-mind" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+
+                        <!-- Peace & Stress Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-brain text-purple-500 w-4"></i> Bình an &amp; Stress</span>
+                                <span id="val-peace" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-peace" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+
+                        <!-- Community Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-forest-800">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-hand-holding-heart text-amber-500 w-4"></i> Đóng góp cộng đồng</span>
+                                <span id="val-community" class="bg-forest-100 text-forest-800 px-2 py-0.5 rounded">5/10</span>
+                            </div>
+                            <input type="range" id="slide-community" min="1" max="10" value="5" class="w-full h-1.5 bg-clay-100 rounded-lg appearance-none cursor-pointer accent-forest-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive SVG Chart Display & Analysis (Right) -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center bg-white p-6 sm:p-8 rounded-2xl border border-clay-200 shadow-sm">
+                    <h4 class="text-sm uppercase tracking-wider font-semibold text-forest-500 mb-4">Biểu đồ Bánh xe &amp; La bàn định vị</h4>
+                    
+                    <!-- SVG Container -->
+                    <div class="relative w-72 h-72">
+                        <svg viewBox="0 0 300 300" class="w-full h-full">
+                            <!-- Background grid lines are generated in JavaScript -->
+                            <g id="svg-grid"></g>
+                            <!-- Dynamic polygon filled with opacity -->
+                            <polygon id="svg-wheel-poly" points="" fill="rgba(110, 153, 137, 0.45)" stroke="#3c6456" stroke-width="2.5" />
+                        </svg>
+                    </div>
+
+                    <!-- Real-time Analysis Card -->
+                    <div id="wheel-analysis" class="mt-6 p-4 bg-clay-50 rounded-xl border border-clay-200 text-center w-full">
+                        <p class="text-xs text-forest-500 font-semibold uppercase tracking-wider">La Bàn Nhận Định</p>
+                        <p id="analysis-text" class="text-sm font-light text-forest-900 leading-relaxed mt-2">
+                            Đang kết nối năng lượng và tính toán thông số la bàn...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Framework / Lộ Trình 3 Bước -->
+    <section id="framework" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-clay-600 block">Tiến Trình Chuyển Hóa</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 leading-tight">Lộ Trình Tự Thiết Kế Cuộc Đời Độc Bản</h2>
+                <div class="h-1 w-20 bg-clay-400 mx-auto rounded-full"></div>
+                <p class="text-sm sm:text-base text-forest-800/80 font-light">
+                    Sống Sâu &amp; Bình An không đòi hỏi bạn phải từ bỏ tất cả để làm lại từ đầu. Bộ khung chiến lược của chúng tôi hướng dẫn bạn chuyển hóa một cách khoa học, an toàn qua 3 bước:
+                </p>
+            </div>
+
+            <!-- Framework Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <!-- Decorative Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/4 left-0 right-0 h-0.5 bg-gradient-to-r from-clay-200 via-forest-100 to-clay-200 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="bg-clay-50 p-8 rounded-2xl border border-clay-200 text-center space-y-6 premium-card relative">
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-forest-900 text-clay-50 font-bold text-lg flex items-center justify-center border-4 border-white shadow-md">1</div>
+                    <div class="pt-4">
+                        <h4 class="text-xl font-bold text-forest-950 mb-3">Định Vị Nội Lực</h4>
+                        <p class="text-xs uppercase tracking-widest text-clay-600 font-semibold mb-4">Diagnostic &amp; Thấu Hiểu</p>
+                        <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                            Ứng dụng 5 chiếc la bàn khoa học để bóc tách thế mạnh bẩm sinh và điểm mù hành vi. Nhận biết và chấm dứt tình trạng vận hành bằng các nguồn năng lượng vay mượn từ kỳ vọng bên ngoài.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-clay-50 p-8 rounded-2xl border border-clay-200 text-center space-y-6 premium-card relative">
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-forest-900 text-clay-50 font-bold text-lg flex items-center justify-center border-4 border-white shadow-md">2</div>
+                    <div class="pt-4">
+                        <h4 class="text-xl font-bold text-forest-950 mb-3">Vẽ Lộ Trình Phễu</h4>
+                        <p class="text-xs uppercase tracking-widest text-clay-600 font-semibold mb-4">Strategic Planning</p>
+                        <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                            Xây dựng "Phễu trải nghiệm cá nhân" để phân chia rõ ràng các giai đoạn sống: Trải nghiệm rộng (TOFU), Sàng lọc giá trị cốt lõi (MOFU), và Tập trung sâu sắc (BOFU) để tạo ra thành tựu.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-clay-50 p-8 rounded-2xl border border-clay-200 text-center space-y-6 premium-card relative">
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-forest-900 text-clay-50 font-bold text-lg flex items-center justify-center border-4 border-white shadow-md">3</div>
+                    <div class="pt-4">
+                        <h4 class="text-xl font-bold text-forest-950 mb-3">Vận Hành "Mẫu Thử"</h4>
+                        <p class="text-xs uppercase tracking-widest text-clay-600 font-semibold mb-4">Prototyping &amp; Sống Sâu</p>
+                        <p class="text-sm text-forest-800/80 leading-relaxed font-light">
+                            Chia nhỏ kế hoạch 5 năm thành các hành động thử nghiệm nhỏ cuối tuần không rủi ro. Đo lường cảm xúc thực tế, tinh chỉnh và tích lũy từng chiến thắng nhỏ trên con đường sống tự tại.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: About Us / Về Chúng Tôi -->
+    <section id="about-us" class="py-24 bg-forest-950 text-clay-50 relative overflow-hidden">
+        <!-- Background organic shapes -->
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-forest-900/40 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-clay-500/10 rounded-full blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Brand Narrative (Left) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs uppercase font-extrabold tracking-widest text-clay-300 block">Chúng tôi là ai?</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-clay-50 leading-tight">Câu Chuyện Khởi Sinh Dự Án</h2>
+                    <div class="h-1 w-20 bg-clay-400 rounded-full"></div>
+                    <div class="space-y-4 text-sm sm:text-base text-clay-100/90 font-light leading-relaxed">
+                        <p>
+                            Chúng tôi là một tập hợp những người đồng hành giàu nhiệt huyết: chuyên gia định hướng chiến lược cá nhân, nhà thấu cảm tâm lý hành vi và những người thực hành phát triển tâm thức. Nhưng trước khi định hình được con đường ngày hôm nay, chúng tôi cũng từng là những người trầy da tróc vảy.
+                        </p>
+                        <p>
+                            Chúng tôi đã từng thức khuya tới 2-3h sáng, cày cuốc đến mức kiệt quệ sức khỏe, đạt được những con số thu nhập đáng mơ ước nhưng đêm về đối diện với bốn bức tường, lòng vẫn đầy hoang mang, sợ hãi. Chúng tôi hiểu rất rõ cái cảm giác tự ái khi bị người khác phán xét, sự cô đơn khi không biết ngày mai sẽ đi về đâu.
+                        </p>
+                        <p>
+                            Hành trình tìm lại sự bình an đích thực đã chỉ ra rằng: Cách duy nhất để bứt phá là lột bỏ lớp vỏ bọc năng lượng vay mượn để quay về với đúng tần số gốc của chính mình. Dự án này thành lập như một lời cam kết cùng cộng đồng rút ngắn thời gian thử và sai, đồng hành tìm lại sự cân bằng, tự tại.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Brand Values/Stats (Right) -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-6">
+                    <div class="bg-forest-900/50 border border-forest-800 p-6 rounded-2xl text-center space-y-2">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-clay-300">100%</div>
+                        <div class="text-xs uppercase font-semibold text-clay-100 tracking-wider">Phiên bản gốc</div>
+                        <p class="text-[11px] text-clay-300/80 font-light">Không sao chép kịch bản sống của bất cứ ai.</p>
+                    </div>
+                    <div class="bg-forest-900/50 border border-forest-800 p-6 rounded-2xl text-center space-y-2">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-clay-300">5+</div>
+                        <div class="text-xs uppercase font-semibold text-clay-100 tracking-wider">Công cụ cốt lõi</div>
+                        <p class="text-[11px] text-clay-300/80 font-light">Hệ thống phân tích khách quan, chính xác.</p>
+                    </div>
+                    <div class="bg-forest-900/50 border border-forest-800 p-6 rounded-2xl text-center space-y-2">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-clay-300">1.5K+</div>
+                        <div class="text-xs uppercase font-semibold text-clay-100 tracking-wider">Thành viên</div>
+                        <p class="text-[11px] text-clay-300/80 font-light">Đang đồng hành chuyển hóa tâm thức.</p>
+                    </div>
+                    <div class="bg-forest-900/50 border border-forest-800 p-6 rounded-2xl text-center space-y-2">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-clay-300">24/7</div>
+                        <div class="text-xs uppercase font-semibold text-clay-100 tracking-wider">Hệ sinh thái</div>
+                        <p class="text-[11px] text-clay-300/80 font-light">Không gian hỗ trợ an toàn, không phán xét.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Register Lead Form / Đăng Ký Đồng Hành -->
+    <section id="register-form" class="py-24 bg-clay-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-clay-200 shadow-xl overflow-hidden p-8 sm:p-12 relative">
+                
+                <!-- Decorate abstract lines -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-clay-100 rounded-bl-full -z-10"></div>
+                
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-4">
+                    <span class="text-xs uppercase font-extrabold tracking-widest text-clay-600 block">Khởi Đầu Hành Trình</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-forest-900 leading-tight">Vẽ Lại Lộ Trình Cuộc Đời Của Bạn</h3>
+                    <p class="text-sm text-forest-700/80 font-light leading-relaxed">
+                        Hãy để lại thông tin liên lạc của bạn. Chúng tôi sẽ gửi tặng bạn Ebook **"Cẩm nang 5 bước tự khảo sát và vá lành Bánh xe cuộc đời"** và hỗ trợ giải mã chi tiết các chỉ số nội lực của bạn!
+                    </p>
+                </div>
+
+                <!-- Main Active Form -->
+                <form id="landing-lead-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold uppercase tracking-wider text-forest-800" for="form-name">Họ và tên của bạn</label>
+                            <input id="form-name" type="text" required placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl border border-clay-200 bg-clay-50/50 text-forest-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold uppercase tracking-wider text-forest-800" for="form-phone">Số Zalo liên hệ</label>
+                            <input id="form-phone" type="tel" required placeholder="Ví dụ: 0901234567" class="w-full px-4 py-3 rounded-xl border border-clay-200 bg-clay-50/50 text-forest-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold uppercase tracking-wider text-forest-800" for="form-email">Địa chỉ Email</label>
+                            <input id="form-email" type="email" required placeholder="Ví dụ: email@cuocdoi.com" class="w-full px-4 py-3 rounded-xl border border-clay-200 bg-clay-50/50 text-forest-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold uppercase tracking-wider text-forest-800" for="form-aspect">Khía cạnh muốn tái thiết kế nhất</label>
+                            <select id="form-aspect" class="w-full px-4 py-3 rounded-xl border border-clay-200 bg-clay-50/50 text-forest-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                <option value="career">Sự nghiệp &amp; Tài chính</option>
+                                <option value="relationship">Mối quan hệ</option>
+                                <option value="health">Sức khỏe &amp; Năng lượng</option>
+                                <option value="mind">Phát triển tâm thức</option>
+                                <option value="peace">Bình an &amp; Stress</option>
+                                <option value="community">Đóng góp cộng đồng</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2">
+                        <input id="form-agree" type="checkbox" required class="mt-1 h-4 w-4 rounded border-clay-300 text-forest-600 focus:ring-forest-500">
+                        <label for="form-agree" class="text-xs text-forest-700/80 leading-relaxed font-light cursor-pointer">
+                            Tôi cam kết nghiêm túc đầu tư thời gian để tự học và tham gia xây dựng lộ trình Sống Sâu &amp; Bình An của chính mình.
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-clay-50 py-4 rounded-xl font-bold text-base tracking-wide uppercase transition-all duration-300 shadow-lg hover:scale-101 flex items-center justify-center gap-2">
+                            Đăng Ký Khảo Sát &amp; Nhận Quà Tặng <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Elegant Success message box hidden by default -->
+                <div id="form-success-box" class="hidden text-center py-12 space-y-6">
+                    <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-3xl mx-auto shadow-inner animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="text-2xl font-bold text-forest-950">Đăng Ký Thành Công!</h4>
+                        <p class="text-sm text-forest-800 max-w-md mx-auto font-light leading-relaxed">
+                            Cảm ơn bạn đã dũng cảm lựa chọn hướng đi của sự Bình an. Chúng tôi đã gửi email cẩm nang tự vá lành Bánh xe cuộc đời đến hộp thư của bạn: <strong id="success-email" class="text-forest-950"></strong>.
+                        </p>
+                    </div>
+                    <div class="pt-4">
+                        <button onclick="resetForm()" class="px-6 py-2.5 border border-forest-500 text-forest-800 hover:bg-forest-50 text-xs font-semibold uppercase tracking-wider rounded-full transition-colors">
+                            Quay Lại Biểu Mẫu
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-forest-950 text-clay-200 border-t border-forest-900 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-forest-900">
+                
+                <!-- Logo & Brand statement -->
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-clay-300 flex items-center justify-center text-forest-950 shadow-inner">
+                            <i class="fa-solid fa-compass text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-base font-bold tracking-wider block uppercase text-clay-50">La Bàn Cuộc Đời</span>
+                            <span class="text-[10px] text-clay-400 font-light tracking-widest block -mt-1 uppercase">SỐNG SÂU &amp; BÌNH AN</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-clay-400 font-light max-w-sm leading-relaxed">
+                        Nền tảng được phát triển trên tinh thần phụng sự và đồng hành, kết nối tâm thức nhằm định vị một hướng đi cân bằng, thành công trọn vẹn của cộng đồng.
+                    </p>
+                </div>
+
+                <!-- Footer Navigation links -->
+                <div class="md:col-span-3 space-y-4">
+                    <h5 class="text-xs uppercase tracking-widest font-bold text-clay-50">Khám Phá</h5>
+                    <ul class="space-y-2 text-xs text-clay-400 font-light">
+                        <li><a href="#the-pain" class="hover:text-clay-100 transition-colors">Nỗi đau thực trạng</a></li>
+                        <li><a href="#philosophy" class="hover:text-clay-100 transition-colors">Triết lý Phiên Nguyên</a></li>
+                        <li><a href="#wheel-of-life" class="hover:text-clay-100 transition-colors">La bàn trắc nghiệm</a></li>
+                        <li><a href="#framework" class="hover:text-clay-100 transition-colors">Tiến trình chuyển hóa</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Socials -->
+                <div class="md:col-span-3 space-y-4">
+                    <h5 class="text-xs uppercase tracking-widest font-bold text-clay-50">Kết Nối Với Chúng Tôi</h5>
+                    <div class="flex gap-4 text-xl text-clay-300">
+                        <a href="#" class="hover:text-clay-100 transition-colors" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a>
+                        <a href="#" class="hover:text-clay-100 transition-colors" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+                        <a href="#" class="hover:text-clay-100 transition-colors" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                    <p class="text-[11px] text-clay-400 font-light leading-relaxed">
+                        Email: info@labancuocdoi.vn<br>
+                        Cộng đồng tự làm kiến trúc sư cuộc đời.
+                    </p>
+                </div>
+
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-between text-xs text-clay-500 mt-8 gap-4 font-light">
+                <p>© 2026 LIFE COMPASS SYSTEM. Tất cả quyền được bảo lưu.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:underline">Điều khoản dịch vụ</a>
+                    <a href="#" class="hover:underline">Chính sách bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Controller with Safety Checks -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Interactive mobile menu toggle with safety check
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Close mobile menu when clicking navigation links
+        const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Aspect labels and values definitions for Wheel of Life
+        const aspects = [
+            { id: 'career', label: 'Sự nghiệp & Tài chính', sliderId: 'slide-career', valId: 'val-career' },
+            { id: 'relationship', label: 'Mối quan hệ', sliderId: 'slide-relationship', valId: 'val-relationship' },
+            { id: 'health', label: 'Sức khỏe & Năng lượng', sliderId: 'slide-health', valId: 'val-health' },
+            { id: 'mind', label: 'Phát triển tâm thức', sliderId: 'slide-mind', valId: 'val-mind' },
+            { id: 'peace', label: 'Bình an & Stress', sliderId: 'slide-peace', valId: 'val-peace' },
+            { id: 'community', label: 'Đóng góp cộng đồng', sliderId: 'slide-community', valId: 'val-community' }
+        ];
+
+        const svgGrid = document.getElementById('svg-grid');
+        const svgWheelPoly = document.getElementById('svg-wheel-poly');
+        const analysisText = document.getElementById('analysis-text');
+
+        // Render Background Grid Lines (Concentric Hexagons representing scores 2, 4, 6, 8, 10)
+        function renderGrid() {
+            if (!svgGrid) return;
+            let gridHTML = '';
+            const center = 150;
+            const numAxes = 6;
+            
+            // Draw Concentric Hexagons
+            for (let score = 2; score <= 10; score += 2) {
+                const radius = score * 12; // Scale factor: max radius is 120 (for score 10)
+                let points = [];
+                for (let i = 0; i < numAxes; i++) {
+                    const angle = -Math.PI / 2 + (i * Math.PI) / 3; // Start from top (-90 deg)
+                    const x = center + radius * Math.cos(angle);
+                    const y = center + radius * Math.sin(angle);
+                    points.push(`${x},${y}`);
+                }
+                gridHTML += `<polygon points="${points.join(' ')}" fill="none" stroke="#e1ede8" stroke-width="1" />`;
+            }
+
+            // Draw 6 Axis Lines and Labels
+            for (let i = 0; i < numAxes; i++) {
+                const angle = -Math.PI / 2 + (i * Math.PI) / 3;
+                const xMax = center + 120 * Math.cos(angle);
+                const yMax = center + 120 * Math.sin(angle);
+                
+                // Axis Line
+                gridHTML += `<line x1="${center}" y1="${center}" x2="${xMax}" y2="${yMax}" stroke="#c5dbd2" stroke-width="1.2" stroke-dasharray="3,3" />`;
+                
+                // Text label positioning adjustment
+                const labelX = center + 138 * Math.cos(angle);
+                const labelY = center + 138 * Math.sin(angle);
+                
+                let textAnchor = "middle";
+                if (Math.cos(angle) > 0.1) textAnchor = "start";
+                else if (Math.cos(angle) < -0.1) textAnchor = "end";
+                
+                // Adjust vertical alignment slightly based on Y coordinate
+                let dy = "3";
+                if (Math.sin(angle) < -0.1) dy = "-2";
+                else if (Math.sin(angle) > 0.1) dy = "8";
+
+                // Simple numbers representation on compass axes
+                gridHTML += `<text x="${labelX}" y="${labelY}" dy="${dy}" fill="#325248" font-size="10" font-weight="600" text-anchor="${textAnchor}">${i + 1}</text>`;
+            }
+            svgGrid.innerHTML = gridHTML;
+        }
+
+        // Realtime dynamic updates of custom polygon & assessment analysis
+        function updateWheel() {
+            const center = 150;
+            const numAxes = 6;
+            let points = [];
+            let scores = {};
+
+            aspects.forEach((aspect, index) => {
+                const slider = document.getElementById(aspect.sliderId);
+                const valDisplay = document.getElementById(aspect.valId);
+                
+                // Safe check fallback score to 5 if slider element is missing
+                const score = slider ? parseInt(slider.value) : 5;
+                
+                // Update score indicator text bubble with safety check
+                if (valDisplay) {
+                    valDisplay.innerText = `${score}/10`;
+                }
+                scores[aspect.id] = score;
+
+                // Calculate polygon coordinate (score scaled by radius multiplier of 12)
+                const radius = score * 12;
+                const angle = -Math.PI / 2 + (index * Math.PI) / 3;
+                const x = center + radius * Math.cos(angle);
+                const y = center + radius * Math.sin(angle);
+                points.push(`${x},${y}`);
+            });
+
+            // Set dynamic points onto Polygon safely
+            if (svgWheelPoly) {
+                svgWheelPoly.setAttribute('points', points.join(' '));
+            }
+
+            // Generate Personalized Analysis Text
+            analyzeScores(scores);
+        }
+
+        // Logic analyzing user balance and providing supportive feedback
+        function analyzeScores(scores) {
+            if (!analysisText) return;
+            const minAspect = Object.keys(scores).reduce((a, b) => scores[a] < scores[b] ? a : b);
+            const maxAspect = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            
+            const aspectNames = {
+                career: 'Sự nghiệp & Tài chính',
+                relationship: 'Mối quan hệ',
+                health: 'Sức khỏe & Năng lượng',
+                mind: 'Phát triển tâm thức',
+                peace: 'Bình an & Stress',
+                community: 'Đóng góp cộng đồng'
+            };
+
+            let feedback = '';
+            
+            // Standard Deviation Analysis (Simple Balance metric check)
+            const scoreValues = Object.values(scores);
+            const mean = scoreValues.reduce((s, v) => s + v, 0) / 6;
+            const variance = scoreValues.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / 6;
+            const stdDev = Math.sqrt(variance);
+
+            if (stdDev > 2.2) {
+                feedback = `La bàn cuộc đời chỉ ra bánh xe đang có sự **lệch trục khá mạnh**. Có khía cạnh phát triển rất tốt là *${aspectNames[maxAspect]}* nhưng năng lượng bị khuyết nặng ở phần *${aspectNames[minAspect]}*. Việc vận hành một bánh xe méo mó sẽ gây ra căng thẳng cực độ và bào mòn bình an nội tâm. `;
+            } else if (mean < 5) {
+                feedback = `La bàn nhận định bánh xe của bạn tuy tròn trịa nhưng **quy mô năng lượng đang ở mức thấp** (Trung bình dưới 5 điểm). Bạn đang cảm nhận sự mệt mỏi đồng đều ở tất cả khía cạnh. Điều bạn cần là nạp đầy pin năng lượng gốc của mình. `;
+            } else {
+                feedback = `La bàn cuộc đời nhận thấy bánh xe của bạn **khá cân bằng và tròn trịa**. Tuy nhiên, khía cạnh thấp nhất là *${aspectNames[minAspect]}* vẫn có thể được tinh chỉnh mượt mà hơn để chiếc la bàn nội tâm của bạn luôn chỉ đúng hướng bắc nguyên bản (Phiên Nguyên). `;
+            }
+
+            feedback += `<br><span class="text-xs text-clay-600 block mt-2 font-medium">👉 Hãy đăng ký biểu mẫu bên dưới để cùng chúng tôi nhận lộ trình "vá lành" trục ${aspectNames[minAspect]} của riêng bạn nhé!</span>`;
+            analysisText.innerHTML = feedback;
+        }
+
+        // Setup event listeners for range inputs safely
+        aspects.forEach(aspect => {
+            const slider = document.getElementById(aspect.sliderId);
+            if (slider) {
+                slider.addEventListener('input', updateWheel);
+            }
+        });
+
+        // Initialize elements on load
+        renderGrid();
+        updateWheel();
+
+        // Lead form interaction logic with safety checks
+        const leadForm = document.getElementById('landing-lead-form');
+        const successBox = document.getElementById('form-success-box');
+        const successEmail = document.getElementById('success-email');
+
+        if (leadForm) {
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('form-email');
+                const emailValue = emailInput ? emailInput.value : '';
+                
+                // Render Elegant success animation
+                leadForm.classList.add('hidden');
+                if (successEmail) successEmail.innerText = emailValue;
+                if (successBox) {
+                    successBox.classList.remove('hidden');
+                    successBox.classList.add('block');
+                    // Smooth Scroll down to highlight success message nicely
+                    successBox.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+
+        function resetForm() {
+            if (leadForm) leadForm.reset();
+            if (successBox) {
+                successBox.classList.add('hidden');
+                successBox.classList.remove('block');
+            }
+            if (leadForm) {
+                leadForm.classList.remove('hidden');
+                leadForm.classList.add('space-y-6');
+            }
+        }
+    </script>
+</body>
+</html>
